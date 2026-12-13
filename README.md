@@ -25,4 +25,4 @@ A desktop application for managing the stock of a small shop, built with C++20 a
 - Customer records
 
 ## Author
-Dilah, Computer Science student at the University of Johannesburg
+Halid, Computer Science student at the University of Johannesburg
