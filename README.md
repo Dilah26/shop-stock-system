@@ -6,6 +6,7 @@ A desktop application for managing the stock of a small shop, built with C++20 a
 - Add, edit and delete items (name, brand, price, quantity, low stock level)
 - Record a sale, with an error message if there is not enough stock
 - Save the stock to a file and load it again when the program starts
+- Low stock rows are highlighted in the table
 
 ## Design
 - Written in object-oriented C++ using C++20 modules
@@ -19,7 +20,6 @@ A desktop application for managing the stock of a small shop, built with C++20 a
 4. Build and run
 
 ## Planned
-- Low stock warning
 - User logins
 - Reports
 - Customer records
