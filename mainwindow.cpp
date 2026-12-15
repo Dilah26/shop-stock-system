@@ -27,6 +27,13 @@ void refreshTable(QTableWidget* table, const Inventory& inv)
         table->setItem(i, 2, new QTableWidgetItem(QString::number(item.getPrice())));
         table->setItem(i, 3, new QTableWidgetItem(QString::number(item.getQuantity())));
         table->setItem(i, 4, new QTableWidgetItem(QString::number(item.getLowStockLevel())));
+        if (item.isLowStock())
+        {
+            for (int col = 0; col < 5; col++){
+                table->item(i, col)->setBackground(QColor(255, 200, 200));
+                table->item(i, col)->setForeground(Qt::black);
+            }
+        }
     }
 }
 

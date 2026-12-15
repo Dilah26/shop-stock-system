@@ -17,76 +17,76 @@
    <widget class="QTableWidget" name="itemTable">
     <property name="geometry">
      <rect>
-      <x>120</x>
-      <y>60</y>
-      <width>256</width>
-      <height>192</height>
+      <x>320</x>
+      <y>40</y>
+      <width>451</width>
+      <height>431</height>
      </rect>
     </property>
    </widget>
    <widget class="QPushButton" name="AddButton">
     <property name="geometry">
      <rect>
-      <x>60</x>
-      <y>290</y>
-      <width>90</width>
-      <height>29</height>
+      <x>50</x>
+      <y>80</y>
+      <width>101</width>
+      <height>41</height>
      </rect>
     </property>
     <property name="text">
-     <string>PushButton</string>
+     <string>ADD ITEM</string>
     </property>
    </widget>
    <widget class="QPushButton" name="deleteButton">
     <property name="geometry">
      <rect>
-      <x>60</x>
-      <y>390</y>
-      <width>90</width>
-      <height>29</height>
+      <x>50</x>
+      <y>200</y>
+      <width>101</width>
+      <height>41</height>
      </rect>
     </property>
     <property name="text">
-     <string>PushButton</string>
+     <string>DELETE ITEM</string>
     </property>
    </widget>
    <widget class="QPushButton" name="sellButton">
     <property name="geometry">
      <rect>
-      <x>60</x>
-      <y>340</y>
-      <width>90</width>
-      <height>29</height>
+      <x>50</x>
+      <y>140</y>
+      <width>101</width>
+      <height>41</height>
      </rect>
     </property>
     <property name="text">
-     <string>PushButton</string>
+     <string>SELL ITEM</string>
     </property>
    </widget>
    <widget class="QPushButton" name="editButton">
     <property name="geometry">
      <rect>
-      <x>130</x>
-      <y>500</y>
-      <width>90</width>
-      <height>29</height>
+      <x>50</x>
+      <y>330</y>
+      <width>101</width>
+      <height>41</height>
      </rect>
     </property>
     <property name="text">
-     <string>PushButton</string>
+     <string>EDIT ITEM</string>
     </property>
    </widget>
    <widget class="QPushButton" name="saveButton">
     <property name="geometry">
      <rect>
-      <x>60</x>
-      <y>440</y>
-      <width>90</width>
-      <height>29</height>
+      <x>50</x>
+      <y>260</y>
+      <width>101</width>
+      <height>41</height>
      </rect>
     </property>
     <property name="text">
-     <string>PushButton</string>
+     <string>SAVE STOCK</string>
     </property>
    </widget>
   </widget>
