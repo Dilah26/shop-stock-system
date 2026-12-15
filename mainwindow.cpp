@@ -58,6 +58,13 @@ MainWindow::MainWindow(QWidget *parent)
     refreshTable(ui->itemTable, shopInventory);
 }
 
+void MainWindow::setOwner(bool owner)
+{
+    ui->AddButton->setEnabled(owner);
+    ui->editButton->setEnabled(owner);
+    ui->deleteButton->setEnabled(owner);
+}
+
 MainWindow::~MainWindow()
 {
     delete ui;
@@ -105,6 +112,7 @@ void MainWindow::onSellButtonClicked()
     {
         shopInventory.sellItem(name, amount);
         refreshTable(ui->itemTable, shopInventory);
+        shopInventory.saveToFile("stock.txt");
     }
     catch (const OutOfStockException& e)
     {
@@ -221,6 +229,7 @@ void MainWindow::onEditButtonClicked()
         shopInventory.editItem(oldName, Item(name.toStdString(), brand.toStdString(),
                                              price, quantity, low));
         refreshTable(ui->itemTable, shopInventory);
+        shopInventory.saveToFile("stock.txt");
     }
     catch (const ItemNotFoundException& e)
     {

@@ -1,7 +1,7 @@
 cmake_minimum_required(VERSION 3.28)
 project(shop-stock-system LANGUAGES CXX)
 set(CMAKE_CXX_STANDARD 20)
-set(CMAKE_CXX_STANDAR_REQUIRED ON)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_SCAN_FOR_MODULES ON)
 
 find_package(Qt6 6.5 REQUIRED COMPONENTS Core Widgets)
@@ -18,7 +18,7 @@ qt_add_executable(shop-stock-system
 
 target_sources(shop-stock-system
     PRIVATE
-    FILE_SET CXX_MODULES FILES item.cppm exceptions.cppm inventory.cppm
+    FILE_SET CXX_MODULES FILES item.cppm exceptions.cppm inventory.cppm user.cppm userlist.cppm
 )
 
 target_link_libraries(shop-stock-system

@@ -29,3 +29,9 @@ export class FileException : public StockException
 public:
     FileException() : StockException("Could not read or write the file.") {}
 };
+
+export class LoginException : public StockException
+{
+public:
+    LoginException() : StockException("Wrong username or password.") {}
+};
