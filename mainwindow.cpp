@@ -51,6 +51,7 @@ MainWindow::MainWindow(QWidget *parent)
     connect(ui->deleteButton, &QPushButton::clicked, this, &MainWindow::onDeleteButtonClicked);
     connect(ui->sellButton, &QPushButton::clicked, this, &MainWindow::onSellButtonClicked);
     connect(ui->AddButton, &QPushButton::clicked, this, &MainWindow::onAddButtonClicked);
+    ui->itemTable->horizontalHeader()->setSectionResizeMode(QHeaderView::Stretch);
     try
     {
         shopInventory.loadFromFile("stock.txt");
