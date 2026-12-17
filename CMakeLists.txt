@@ -14,7 +14,10 @@ qt_add_executable(shop-stock-system
     mainwindow.cpp
     mainwindow.h
     mainwindow.ui
+    resources.qrc
 )
+
+set_target_properties(shop-stock-system PROPERTIES AUTORCC ON)
 
 target_sources(shop-stock-system
     PRIVATE

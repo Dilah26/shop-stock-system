@@ -15,7 +15,7 @@
   </property>
   <property name="styleSheet">
    <string notr="true">QMainWindow { background-color: #0b1220; }
-QPushButton { min-height: 90px; background-color: #0a3d9c; color: white; border: 1px solid #1e6fff; border-radius: 8px; padding: 10px; font-size: 14px; font-weight: bold; }
+QPushButton { min-height: 90px; background-color: #0a3d9c; color: white; border: 1px solid #1e6fff; border-radius: 8px; padding: 10px; font-size: 25px; font-weight: bold; }
 QPushButton:hover { background-color: #1e6fff; }
 QPushButton:pressed { background-color: #062a6e; }
 QPushButton:disabled { background-color: #1a2233; color: #6b7487; border: 1px solid #2a3348; }
@@ -57,22 +57,58 @@ QHeaderView::section { background-color: #0a3d9c; color: white; padding: 6px; bo
      <layout class="QHBoxLayout" name="horizontalLayout">
       <item>
        <widget class="QPushButton" name="sellButton">
+        <property name="minimumSize">
+         <size>
+          <width>0</width>
+          <height>112</height>
+         </size>
+        </property>
         <property name="text">
-         <string>SELL ITEM</string>
+         <string>Sell Item</string>
+        </property>
+        <property name="icon">
+         <iconset resource="resources.qrc">
+          <normaloff>:/icons/cart.png.png</normaloff>:/icons/cart.png.png</iconset>
+        </property>
+        <property name="iconSize">
+         <size>
+          <width>80</width>
+          <height>80</height>
+         </size>
         </property>
        </widget>
       </item>
       <item>
        <widget class="QPushButton" name="AddButton">
         <property name="text">
-         <string>ADD ITEM</string>
+         <string>Add Item</string>
+        </property>
+        <property name="icon">
+         <iconset resource="resources.qrc">
+          <normaloff>:/icons/plus.png.png</normaloff>:/icons/plus.png.png</iconset>
+        </property>
+        <property name="iconSize">
+         <size>
+          <width>80</width>
+          <height>80</height>
+         </size>
         </property>
        </widget>
       </item>
       <item>
        <widget class="QPushButton" name="deleteButton">
         <property name="text">
-         <string>DELETE ITEM</string>
+         <string>Delete Item</string>
+        </property>
+        <property name="icon">
+         <iconset resource="resources.qrc">
+          <normaloff>:/icons/trash.png.png</normaloff>:/icons/trash.png.png</iconset>
+        </property>
+        <property name="iconSize">
+         <size>
+          <width>60</width>
+          <height>60</height>
+         </size>
         </property>
        </widget>
       </item>
@@ -83,21 +119,51 @@ QHeaderView::section { background-color: #0a3d9c; color: white; padding: 6px; bo
       <item>
        <widget class="QPushButton" name="editButton">
         <property name="text">
-         <string>EDIT ITEM</string>
+         <string>Edit Item</string>
+        </property>
+        <property name="icon">
+         <iconset resource="resources.qrc">
+          <normaloff>:/icons/edit.png.png</normaloff>:/icons/edit.png.png</iconset>
+        </property>
+        <property name="iconSize">
+         <size>
+          <width>70</width>
+          <height>70</height>
+         </size>
         </property>
        </widget>
       </item>
       <item>
        <widget class="QPushButton" name="saveButton">
         <property name="text">
-         <string>SAVE STOCK</string>
+         <string>Save Stock</string>
+        </property>
+        <property name="icon">
+         <iconset resource="resources.qrc">
+          <normaloff>:/icons/save.png.png</normaloff>:/icons/save.png.png</iconset>
+        </property>
+        <property name="iconSize">
+         <size>
+          <width>80</width>
+          <height>80</height>
+         </size>
         </property>
        </widget>
       </item>
       <item>
        <widget class="QPushButton" name="reportButton">
         <property name="text">
-         <string>REPORT</string>
+         <string>Report</string>
+        </property>
+        <property name="icon">
+         <iconset resource="resources.qrc">
+          <normaloff>:/icons/chart.png.png</normaloff>:/icons/chart.png.png</iconset>
+        </property>
+        <property name="iconSize">
+         <size>
+          <width>70</width>
+          <height>70</height>
+         </size>
         </property>
        </widget>
       </item>
@@ -108,6 +174,8 @@ QHeaderView::section { background-color: #0a3d9c; color: white; padding: 6px; bo
   <widget class="QMenuBar" name="menubar"/>
   <widget class="QStatusBar" name="statusbar"/>
  </widget>
- <resources/>
+ <resources>
+  <include location="resources.qrc"/>
+ </resources>
  <connections/>
 </ui>
