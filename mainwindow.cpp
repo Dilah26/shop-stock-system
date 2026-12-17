@@ -3,6 +3,10 @@
 #include <QInputDialog>
 #include <QLineEdit>
 #include <QMessageBox>
+#include <QPixmap>
+#include <QPainter>
+#include <QColor>
+#include <QGraphicsDropShadowEffect>
 
 
 import item;
@@ -40,6 +44,26 @@ void refreshTable(QTableWidget* table, const Inventory& inv)
     }
 }
 
+static QIcon makeWhiteIcon(const QString &path)
+{
+    QPixmap pix(path);
+    QPainter p(&pix);
+    p.setCompositionMode(QPainter::CompositionMode_SourceIn);
+    p.fillRect(pix.rect(), Qt::white);
+    p.end();
+    return QIcon(pix);
+}
+
+static void styleButton(QPushButton *b, const QString &path, const QColor &glow)
+{
+    b->setIcon(makeWhiteIcon(path));
+    QGraphicsDropShadowEffect *fx = new QGraphicsDropShadowEffect(b);
+    fx->setBlurRadius(25);
+    fx->setOffset(0, 0);
+    fx->setColor(glow);
+    b->setGraphicsEffect(fx);
+}
+
 MainWindow::MainWindow(QWidget *parent)
     : QMainWindow(parent)
     , ui(new Ui::MainWindow)
@@ -52,6 +76,13 @@ MainWindow::MainWindow(QWidget *parent)
     connect(ui->sellButton, &QPushButton::clicked, this, &MainWindow::onSellButtonClicked);
     connect(ui->AddButton, &QPushButton::clicked, this, &MainWindow::onAddButtonClicked);
     ui->itemTable->horizontalHeader()->setSectionResizeMode(QHeaderView::Stretch);
+
+    styleButton(ui->sellButton, ":/icons/cart.png.png", QColor("#5ab0ff"));
+    styleButton(ui->AddButton, ":/icons/plus.png.png", QColor("#2fe0c3"));
+    styleButton(ui->deleteButton, ":/icons/trash.png.png", QColor("#ff5c7a"));
+    styleButton(ui->editButton, ":/icons/edit.png.png", QColor("#ffae4d"));
+    styleButton(ui->saveButton, ":/icons/save.png.png", QColor("#3ddc84"));
+    styleButton(ui->reportButton, ":/icons/chart.png.png", QColor("#a672ff"));
     try
     {
         shopInventory.loadFromFile("stock.txt");

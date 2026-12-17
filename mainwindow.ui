@@ -20,7 +20,13 @@ QPushButton:hover { background-color: #1e6fff; }
 QPushButton:pressed { background-color: #062a6e; }
 QPushButton:disabled { background-color: #1a2233; color: #6b7487; border: 1px solid #2a3348; }
 QTableWidget { background-color: white; color: black; gridline-color: #d0d5dd; }
-QHeaderView::section { background-color: #0a3d9c; color: white; padding: 6px; border: none; }</string>
+QHeaderView::section { background-color: #0a3d9c; color: white; padding: 6px; border: none; }
+#deleteButton { background-color: #c62f4a; border: 1px solid #ff5c7a; }
+#saveButton { background-color: #1f9d55; border: 1px solid #3ddc84; }
+#editButton { background-color: #d9822b; border: 1px solid #ffae4d; }
+#reportButton { background-color: #7b3fe4; border: 1px solid #a672ff; }
+#AddButton { background-color: #11a58c; border: 1px solid #2fe0c3; }
+#sellButton { background-color: #1e7fe0; border: 1px solid #5ab0ff; }</string>
   </property>
   <widget class="QWidget" name="centralwidget">
    <layout class="QVBoxLayout" name="verticalLayout" stretch="0,1,0,0">
