@@ -18,7 +18,7 @@ qt_add_executable(shop-stock-system
 
 target_sources(shop-stock-system
     PRIVATE
-    FILE_SET CXX_MODULES FILES item.cppm exceptions.cppm inventory.cppm user.cppm userlist.cppm
+    FILE_SET CXX_MODULES FILES item.cppm exceptions.cppm inventory.cppm user.cppm userlist.cppm sale.cppm
 )
 
 target_link_libraries(shop-stock-system

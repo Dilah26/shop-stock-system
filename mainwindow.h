@@ -29,6 +29,8 @@ private slots:
 
     void onEditButtonClicked();
 
+    void onReportButtonClicked();
+
 private:
     Ui::MainWindow *ui;
 };

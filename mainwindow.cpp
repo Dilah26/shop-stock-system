@@ -8,8 +8,11 @@
 import item;
 import exceptions;
 import inventory;
+import sale;
 
 Inventory shopInventory;
+SalesLog salesLog;
+
 
 #include <QTableWidget>
 #include <QString>
@@ -42,6 +45,7 @@ MainWindow::MainWindow(QWidget *parent)
     , ui(new Ui::MainWindow)
 {
     ui->setupUi(this);
+    connect(ui->reportButton, &QPushButton::clicked, this, &MainWindow::onReportButtonClicked);
     connect(ui->editButton, &QPushButton::clicked, this, &MainWindow::onEditButtonClicked);
     connect(ui->saveButton, &QPushButton::clicked, this, &MainWindow::onSaveButtonClicked);
     connect(ui->deleteButton, &QPushButton::clicked, this, &MainWindow::onDeleteButtonClicked);
@@ -50,6 +54,7 @@ MainWindow::MainWindow(QWidget *parent)
     try
     {
         shopInventory.loadFromFile("stock.txt");
+        salesLog.loadFromFile("sales.txt");
     }
     catch (const FileException&)
     {
@@ -63,6 +68,7 @@ void MainWindow::setOwner(bool owner)
     ui->AddButton->setEnabled(owner);
     ui->editButton->setEnabled(owner);
     ui->deleteButton->setEnabled(owner);
+    ui->reportButton->setEnabled(owner);
 }
 
 MainWindow::~MainWindow()
@@ -110,7 +116,10 @@ void MainWindow::onSellButtonClicked()
 
     try
     {
+        double price = shopInventory.getItemAt(row).getPrice();
         shopInventory.sellItem(name, amount);
+        salesLog.addSale(name, amount, price);
+        salesLog.saveToFile("sales.txt");
         refreshTable(ui->itemTable, shopInventory);
         shopInventory.saveToFile("stock.txt");
     }
@@ -243,5 +252,26 @@ void MainWindow::onEditButtonClicked()
     {
         QMessageBox::warning(this, "Edit item", "Something went wrong.");
     }
+}
+
+
+void MainWindow::onReportButtonClicked()
+{
+    int totalItems = shopInventory.getCount();
+    double stockValue = 0;
+    QString lowList = "";
+    for (int i = 0; i < totalItems; i++)
+    {
+        Item it = shopInventory.getItemAt(i);
+        stockValue += it.getPrice() * it.getQuantity();
+        if (it.isLowStock())
+            lowList += QString::fromStdString(it.getName()) + "\n";
+    }
+
+    QString report = "Items: " + QString::number(totalItems)
+                     + "\nStock value: " + QString::number(stockValue)
+                     + "\nTotal sales: " + QString::number(salesLog.getTotalSales())
+                     + "\n\nLow stock:\n" + lowList;
+    QMessageBox::information(this, "Report", report);
 }
 

@@ -6,8 +6,8 @@
    <rect>
     <x>0</x>
     <y>0</y>
-    <width>800</width>
-    <height>600</height>
+    <width>804</width>
+    <height>545</height>
    </rect>
   </property>
   <property name="windowTitle">
@@ -27,8 +27,8 @@
    <widget class="QPushButton" name="AddButton">
     <property name="geometry">
      <rect>
-      <x>50</x>
-      <y>80</y>
+      <x>40</x>
+      <y>160</y>
       <width>101</width>
       <height>41</height>
      </rect>
@@ -40,8 +40,8 @@
    <widget class="QPushButton" name="deleteButton">
     <property name="geometry">
      <rect>
-      <x>50</x>
-      <y>200</y>
+      <x>40</x>
+      <y>280</y>
       <width>101</width>
       <height>41</height>
      </rect>
@@ -53,8 +53,8 @@
    <widget class="QPushButton" name="sellButton">
     <property name="geometry">
      <rect>
-      <x>50</x>
-      <y>140</y>
+      <x>40</x>
+      <y>220</y>
       <width>101</width>
       <height>41</height>
      </rect>
@@ -66,8 +66,8 @@
    <widget class="QPushButton" name="editButton">
     <property name="geometry">
      <rect>
-      <x>50</x>
-      <y>330</y>
+      <x>40</x>
+      <y>400</y>
       <width>101</width>
       <height>41</height>
      </rect>
@@ -79,14 +79,27 @@
    <widget class="QPushButton" name="saveButton">
     <property name="geometry">
      <rect>
-      <x>50</x>
-      <y>260</y>
+      <x>40</x>
+      <y>340</y>
       <width>101</width>
       <height>41</height>
      </rect>
     </property>
     <property name="text">
      <string>SAVE STOCK</string>
+    </property>
+   </widget>
+   <widget class="QPushButton" name="reportButton">
+    <property name="geometry">
+     <rect>
+      <x>40</x>
+      <y>460</y>
+      <width>101</width>
+      <height>31</height>
+     </rect>
+    </property>
+    <property name="text">
+     <string>REPORT</string>
     </property>
    </widget>
   </widget>
