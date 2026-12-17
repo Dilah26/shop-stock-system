@@ -7,6 +7,9 @@ A desktop application for managing the stock of a small shop, built with C++20 a
 - Record a sale, with an error message if there is not enough stock
 - Save the stock to a file and load it again when the program starts
 - Low stock rows are highlighted in the table
+- Login with owner and cashier roles; cashiers can only sell and save
+- Every sale is logged to sales.txt with item, quantity, price and date
+- Owner-only report showing item count, stock value, low stock items and total sales
 
 ## Design
 - Written in object-oriented C++ using C++20 modules
